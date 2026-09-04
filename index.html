@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Bryan Toukam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --border: #30363d;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --accent-cyan: #00adb5;
+            --accent-green: #00ff9f;
+            --accent-purple: #bc8cff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .cv-container {
+            max-width: 900px;
+            width: 100%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Barre VS Code */
+        .top-bar {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 35px;
+            background-color: #21262d;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .top-bar .dots { display: flex; gap: 6px; margin-right: 15px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.red { background-color: #ff5f56; }
+        .dot.yellow { background-color: #ffbd2e; }
+        .dot.green { background-color: #27c93f; }
+
+        /* En-tête */
+        header {
+            margin-top: 30px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--accent-cyan);
+            padding-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-cyan);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .subtitle-alt {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-green);
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info span { display: inline-flex; align-items: center; gap: 8px; }
+        .contact-info a { color: var(--accent-green); text-decoration: none; transition: 0.2s; }
+        .contact-info a:hover { text-decoration: underline; }
+
+        /* Sections */
+        section { margin-bottom: 45px; }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent-cyan);
+            font-family: 'Fira Code', monospace;
+        }
+
+        h2::before { content: "//"; color: var(--accent-purple); }
+
+        /* Profil (Justifié) */
+        .profile-text {
+            background-color: rgba(0, 173, 181, 0.05);
+            border-left: 4px solid var(--accent-cyan);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        /* Compétences */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover { border-color: var(--accent-cyan); transform: translateY(-2px); }
+
+        .skill-card h3 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .skill-card ul { list-style: none; }
+        .skill-card li { font-size: 0.95rem; margin-bottom: 5px; color: var(--text-main); }
+        .skill-card li::before { content: "▹ "; color: var(--accent-green); }
+
+        /* Expériences & Projets */
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 5px;
+            width: 10px; height: 10px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-green);
+        }
+
+        .timeline-item h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 2px; }
+        .timeline-item h4 { font-size: 0.9rem; color: var(--accent-cyan); font-weight: 500; margin-bottom: 5px; }
+        .timeline-item .date { font-family: 'Fira Code', monospace; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
+        .timeline-item p, .timeline-item ul { font-size: 0.95rem; color: var(--text-main); }
+        .timeline-item ul { margin-left: 20px; margin-top: 5px; }
+        .timeline-item ul li { margin-bottom: 4px; }
+        .timeline-item ul li::marker { color: var(--accent-cyan); }
+
+        /* Projets */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            background-color: rgba(255,255,255,0.02);
+        }
+
+        .project-card h3 { color: var(--accent-cyan); font-size: 1rem; margin-bottom: 8px; }
+        .project-card .tech { font-family: 'Fira Code', monospace; font-size: 0.8rem; color: var(--accent-green); margin-bottom: 10px; display: block; }
+        .project-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* Formation */
+        .formation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .formation-item h3 { font-size: 1rem; font-weight: 600; }
+        .formation-item .school { font-size: 0.9rem; color: var(--text-muted); }
+        .formation-item .date { font-family: 'Fira Code', monospace; font-size: 0.8rem; color: var(--accent-cyan); white-space: nowrap; }
+
+        /* Langues */
+        .langues {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .langue-item { font-size: 0.9rem; }
+        .langue-item strong { color: var(--accent-green); }
+
+        /* Soft Skills & Centres d'intérêt */
+        .bottom-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .box {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            background-color: rgba(255,255,255,0.02);
+        }
+
+        .box h2 { font-size: 1.2rem; margin-bottom: 15px; }
+
+        /* Style commun pour les listes (Soft Skills & Centres d'intérêt) */
+        .soft-skills ul, .interests ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .soft-skills li, .interests li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .soft-skills li::before, .interests li::before {
+            content: "▹ "; /* Même tiret pour tout le monde */
+            color: var(--accent-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bottom-section { grid-template-columns: 1fr; }
+            .cv-container { padding: 30px 20px; }
+        }
+
+        /* Impression */
+        @media print {
+            body { background-color: white; padding: 0; }
+            .cv-container { box-shadow: none; border: none; max-width: 100%; background-color: white; color: black; }
+            :root {
+                --bg-dark: white; --bg-card: white; --border: #ccc; --text-main: black; --text-muted: #555;
+                --accent-cyan: #007bff; --accent-green: #28a745; --accent-purple: #6f42c1;
+            }
+            .top-bar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-container">
+        <div class="top-bar">
+            <div class="dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <span>bryan_toukam_cv.html</span>
+        </div>
+
+        <!-- En-tête -->
+        <header>
+            <h1>BRYAN TOUKAM</h1>
+            <div class="subtitle">Développeur Fullstack Junior</div>
+            <div class="subtitle-alt">Recherche d'une alternance de 24 mois à partir de novembre 2026</div>
+            
+            <div class="contact-info">
+                <span>📍 Mobile en France</span>
+                <span>📞 +33 7 46 52 93 84</span>
+                <span>✉️ <a href="mailto:toukambry@gmail.com">toukambry@gmail.com</a></span>
+                <span>🔗 <a href="https://linkedin.com/in/bryan-toukam-2166322b6">LinkedIn</a></span>
+                <span>🐙 <a href="https://github.com/Braxelis">GitHub</a></span>
+            </div>
+        </header>
+
+        <!-- Profil -->
+        <section>
+            <h2>PROFIL</h2>
+            <div class="profile-text">
+                Étudiant en 1ère année de <strong>Mastère CTO & Tech Lead</strong> à HETIC, je conçois des applications de bout en bout, de l'analyse des besoins au déploiement. Rigoureux et autonome, je privilégie un code robuste et maintenable, aussi à l'aise côté <strong>Backend</strong> (PHP/Laravel, Java/Spring Boot, Python/Django) que <strong>Frontend</strong> (TypeScript, React, Angular). Mes expériences m'ont permis de livrer des outils utilisés quotidiennement par plus de 600 collaborateurs. Je recherche une alternance de 24 mois pour monter en compétences sur l'architecture logicielle et contribuer à des projets à fort impact.
+            </div>
+        </section>
+
+        <!-- Compétences -->
+        <section>
+            <h2>COMPÉTENCES TECHNIQUES</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Langages</h3>
+                    <ul>
+                        <li>JavaScript</li>
+                        <li>TypeScript</li>
+                        <li>PHP</li>
+                        <li>Java</li>
+                        <li>Python</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Frameworks</h3>
+                    <ul>
+                        <li>Laravel</li>
+                        <li>Spring Boot</li>
+                        <li>React</li>
+                        <li>Angular</li>
+                        <li>Django</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Bases de données</h3>
+                    <ul>
+                        <li>PostgreSQL</li>
+                        <li>MySQL</li>
+                        <li>MongoDB</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Outils & Pratiques</h3>
+                    <ul>
+                        <li>Git</li>
+                        <li>Docker</li>
+                        <li>API REST</li>
+                        <li>Linux</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>DevOps</h3>
+                    <ul>
+                        <li>CI/CD (GitHub Actions, GitLab CI)</li>
+                        <li>Kubernetes</li>
+                        <li>Ansible</li>
+                        <li>Terraform</li>
+                        <li>AWS / Azure</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expériences -->
+        <section>
+            <h2>EXPÉRIENCES PROFESSIONNELLES</h2>
+            
+            <div class="timeline-item">
+                <h3>Stage Développeur Full-Stack</h3>
+                <h4>Camair-Co</h4>
+                <div class="date">Mai 2025 – Août 2025</div>
+                <ul>
+                    <li>Backend: Conception et développement en <strong>PHP (MySQL, Linux)</strong> d'un annuaire interne utilisé par <strong>600+ collaborateurs</strong> (toujours en production).</li>
+                    <li>Ops: Déploiement sur serveur Linux et rédaction de documentation technique pour faciliter la maintenance.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Stage Technicien Réseau</h3>
+                <h4>Macrotech SARL</h4>
+                <div class="date">Mai 2024 – Août 2024</div>
+                <ul>
+                    <li>Automatisation: Scripts <strong>Bash/Python</strong> pour la préparation de ~30 postes et serveurs, réduisant le temps de déploiement manuel de plusieurs heures par machine.</li>
+                    <li>Support: Maintenance matérielle et logicielle, participation à la mise en production de services internes.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Stage Développeur Full-Stack</h3>
+                <h4>Fatima Foods SARL</h4>
+                <div class="date">Juin 2023 – Août 2023</div>
+                <ul>
+                    <li>Solution de gestion: Développement <strong>Backend Java (Spring, MySQL)</strong> et <strong>Frontend Angular</strong> d'une solution de gestion des stocks (remplacement de tableurs).</li>
+                    <li>Impact: Suivi de centaines de références, gain estimé à plusieurs heures de travail par semaine. Packaging et création d'un exécutable autonome.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Projets -->
+        <section>
+            <h2>PROJETS PERSONNELS</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>API REST Marketplace</h3>
+                    <span class="tech">Django · Python · PostgreSQL</span>
+                    <p>Développement en solo de la modélisation des données jusqu'aux endpoints. Gestion des produits, du panier et du tunnel de paiement.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Gestion des Étudiants</h3>
+                    <span class="tech">Angular · Laravel · PHP · MySQL</span>
+                    <p>Conception complète : collecte d'infos, gestion des promotions, mise en relation administration/étudiants/alumni.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Gestion de Stocks</h3>
+                    <span class="tech">Java · MySQL</span>
+                    <p>Backend complet pour le suivi et l'enregistrement des mouvements de marchandises d'un magasin.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formation -->
+        <section>
+            <h2>FORMATION</h2>
+            
+            <div class="formation-item">
+                <div>
+                    <h3>Mastère CTO & Tech Lead</h3>
+                    <div class="school">HETIC, Paris</div>
+                </div>
+                <div class="date">Nov. 2026 – Sept. 2028</div>
+            </div>
+
+            <div class="formation-item">
+                <div>
+                    <h3>Mastère 1 - Expert en Architecture et Développement Logiciel</h3>
+                    <div class="school">Groupe 3IL, Limoges</div>
+                </div>
+                <div class="date">Sept. 2025 – Juin 2026</div>
+            </div>
+
+            <div class="formation-item">
+                <div>
+                    <h3>Bachelor - Développement Logiciel et Web</h3>
+                    <div class="school">Institut Universitaire de la Côte, Douala (Cameroun)</div>
+                </div>
+                <div class="date">Sept. 2024 – Juin 2025</div>
+            </div>
+        </section>
+
+        <!-- Langues -->
+        <section>
+            <h2>LANGUES</h2>
+            <div class="langues">
+                <div class="langue-item"><strong>Français :</strong> C2 (Langue maternelle)</div>
+                <div class="langue-item"><strong>Anglais :</strong> C1 (TOEIC 960/990)</div>
+                <div class="langue-item"><strong>Espagnol :</strong> A2</div>
+            </div>
+        </section>
+
+        <!-- Soft Skills & Centres d'intérêt -->
+        <section style="margin-bottom: 0;">
+            <div class="bottom-section">
+                
+                <!-- Soft Skills -->
+                <div class="box soft-skills">
+                    <h2>SOFT SKILLS</h2>
+                    <ul>
+                        <li>Capacité d'analyse</li>
+                        <li>Flexibilité & adaptabilité</li>
+                        <li>Autonomie</li>
+                        <li>Rigueur</li>
+                        <li>Esprit d'équipe</li>
+                    </ul>
+                </div>
+
+                <!-- Centres d'intérêt -->
+                <div class="box interests">
+                    <h2>CENTRES D'INTÉRÊT</h2>
+                    <ul>
+                        <li>Basketball</li>
+                        <li>Football</li>
+                        <li>Pâtisserie</li>
+                        <li>Musique</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
