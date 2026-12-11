@@ -1,4 +1,4 @@
-# CV - Bryan Toukam
+# CV - Bryan TOUKAM
 
 Curriculum Vitae interactif en ligne hébergé avec GitHub Pages.
 
